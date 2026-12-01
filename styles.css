@@ -1,0 +1,327 @@
+:root {
+  --ink: #1c1726;
+  --night: #2d2440;
+  --paper: #f4ead9;
+  --text: #2b1f2e;
+  --wine: #7b2442;
+  --wine-hi: #94304f;
+  --rose: #d9a0a0;
+  --gold: #c8a25e;
+  --mist: #cdbfd6;
+  --muted: #6e5c74;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 50% 0%, var(--night) 0%, var(--ink) 75%) fixed;
+  color: var(--paper);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: 100%;
+  max-width: 560px;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
+}
+
+/* Encabezado */
+header h1 {
+  margin: 0;
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(2.4rem, 11vw, 3.4rem);
+  line-height: 1.05;
+  text-align: center;
+}
+header p {
+  margin: .4rem 0 1.3rem;
+  text-align: center;
+  color: var(--mist);
+  font-size: 1.1rem;
+}
+
+/* Pestañas */
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  margin: 0 -18px;
+  padding: 4px 18px 8px;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  min-height: 44px;
+  padding: .5rem 1.1rem;
+  font: inherit;
+  font-size: 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 162, 94, .45);
+  background: transparent;
+  color: var(--mist);
+  cursor: pointer;
+  transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+.tab[aria-selected="true"] {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--text);
+}
+.tab:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Paneles */
+.panels {
+  flex: 1;
+  display: flex;
+  margin-top: 16px;
+}
+.panel {
+  display: none;
+  width: 100%;
+  background: var(--paper);
+  color: var(--text);
+  border-radius: 8px;
+  padding: clamp(24px, 7vw, 38px) clamp(22px, 6vw, 34px);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6);
+}
+.panel.active {
+  display: block;
+  animation: entrar .6s ease both;
+}
+.panel h2 {
+  margin: 0 0 .8rem;
+  font-weight: 500;
+  font-style: italic;
+  font-size: 1.8rem;
+  color: var(--wine);
+}
+.panel p {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  line-height: 1.7;
+}
+.firma {
+  margin-top: 1.4rem !important;
+  text-align: right;
+  font-style: italic;
+  color: var(--wine);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 1.6rem;
+}
+.hint {
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* Botones */
+.btn {
+  min-height: 48px;
+  min-width: 120px;
+  padding: .6rem 1.6rem;
+  font: inherit;
+  font-size: 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--wine);
+  background: transparent;
+  color: var(--wine);
+  cursor: pointer;
+  transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+.btn.solido {
+  background: var(--wine);
+  color: #fff;
+}
+.btn:hover {
+  background: var(--wine-hi);
+  color: #fff;
+  border-color: var(--wine-hi);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Pregunta final */
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 1.2rem;
+}
+.sub {
+  display: none;
+  text-align: center;
+}
+.sub.active {
+  display: block;
+  animation: entrar .6s ease both;
+}
+.sub h2 { margin-bottom: .4rem; }
+.sub p { text-align: center; }
+
+.corazon {
+  display: inline-block;
+  font-size: 3.2rem;
+  color: var(--wine);
+  animation: latido 1.6s ease-in-out infinite;
+}
+
+.float {
+  position: fixed;
+  top: 0;
+  z-index: 10;
+  color: var(--rose);
+  font-size: 20px;
+  pointer-events: none;
+}
+
+/* Disco giratorio */
+.vinilo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 28px;
+}
+.vinilo {
+  width: 130px;
+  height: 130px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.vinilo:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 6px;
+}
+.disco {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--wine) 0 22%, transparent 23%),
+    repeating-radial-gradient(circle, #15111d 0 2px, #241d2f 3px 4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .55), inset 0 0 0 6px #0c0912;
+  animation: girar 3s linear infinite;
+  animation-play-state: paused;
+}
+.vinilo[aria-pressed="true"] .disco {
+  animation-play-state: running;
+}
+.vinilo-txt {
+  margin: 10px 0 0;
+  font-style: italic;
+  color: var(--mist);
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+@keyframes girar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Jardín de lirios */
+.jardin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px 0;
+  margin-top: 26px;
+  min-height: 150px;
+}
+
+.flor {
+  width: var(--w, 120px);
+  line-height: 0;
+}
+.flor svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 16px rgba(217, 160, 160, .3)) hue-rotate(var(--tono, 0deg));
+}
+
+/* Cada parte florece con su propio retraso, así no todos abren al mismo tiempo */
+.flor .pet,
+.flor .est {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: florecer 7s ease-in-out infinite both;
+  animation-delay: var(--delay, 0s);
+}
+.flor .dos {
+  animation-delay: calc(var(--delay, 0s) + .35s);
+}
+.flor .est {
+  animation-delay: calc(var(--delay, 0s) + 1.2s);
+}
+
+/* Movimiento suave de mecedora */
+.flor {
+  animation: mecer 5s ease-in-out infinite alternate;
+  transform-origin: 50% 100%;
+}
+
+@keyframes florecer {
+  0% { transform: scale(.1, .3); opacity: 0; }
+  40% { transform: scale(1, 1); opacity: 1; }
+  75% { transform: scale(1, 1); opacity: 1; }
+  92%, 100% { transform: scale(.1, .3); opacity: 0; }
+}
+
+@keyframes mecer {
+  from { transform: rotate(-1.5deg); }
+  to { transform: rotate(1.5deg); }
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.18); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+  60% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+}
