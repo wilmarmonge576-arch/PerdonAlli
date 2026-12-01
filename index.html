@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c1726">
+<title>Para Allison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header>
+    <h1>Para Allison</h1>
+    <p>Tocá cada pestaña o deslizá a los lados para leer.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Secciones de la carta" id="tablist">
+    <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true" tabindex="0">Perdón</button>
+    <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Lo que siento</button>
+    <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Lo que prometo</button>
+    <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Tu decisión</button>
+  </nav>
+
+  <div class="panels" id="panels">
+
+    <!-- Pestaña 1 -->
+    <section class="panel active" role="tabpanel" id="p1" aria-labelledby="t1">
+      <h2>Perdón</h2>
+      <p>Alli, sé que te fallé. No quiero que esto se quede en un mensaje rápido y ya. Te debo una disculpa de verdad.</p>
+      <p>Me equivoqué, y peor todavía, hice que te sintieras menos importante de lo que sos para mí. Eso no lo merecés.</p>
+      <p>Sé que una disculpa no arregla todo, y que no tenés que perdonarme. Si me decís que no, lo respeto. Aun así, quería pedírtelo, porque te lo debía.</p>
+      <div class="nav">
+        <span class="hint">Deslizá para seguir →</span>
+        <button class="btn solido" data-ir="1">Siguiente</button>
+      </div>
+    </section>
+
+    <!-- Pestaña 2 -->
+    <section class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+      <h2>Lo que siento</h2>
+      <p>Pienso mucho en vos, en lo bien que nos llevamos y en lo bonito que es estar cerca tuyo.</p>
+      <p>Por eso me duele tanto haberte fallado y haber hecho lo que dije que no haría, pero quiero disculparme de todas formas.</p>
+      <div class="nav">
+        <button class="btn" data-ir="0">Anterior</button>
+        <button class="btn solido" data-ir="2">Siguiente</button>
+      </div>
+    </section>
+
+    <!-- Pestaña 3 -->
+    <section class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
+      <h2>Lo que prometo</h2>
+      <p>No te pido que olvidés lo que pasó. Solo te pido la oportunidad de demostrártelo con hechos, día a día.</p>
+      <p>Lo siento, de corazón. Igualmente, ya sé que fui un idiota al perder a una mujer tan maravillosa como vos, pero todavía te extraño, aunque no seamos nada.</p>
+      <p class="firma">Con cariño, Will</p>
+      <div class="nav">
+        <button class="btn" data-ir="1">Anterior</button>
+        <button class="btn solido" data-ir="3">Siguiente</button>
+      </div>
+    </section>
+
+    <!-- Pestaña 4 -->
+    <section class="panel" role="tabpanel" id="p4" aria-labelledby="t4">
+
+      <div class="sub active" id="pregunta">
+        <h2>¿Me perdonás?</h2>
+        <p>Vos decidís, sin presión.</p>
+        <div class="opciones">
+          <button class="btn solido" id="btn-si">Sí</button>
+          <button class="btn" id="btn-no">No</button>
+        </div>
+      </div>
+
+      <div class="sub" id="respuesta-si">
+        <span class="corazon" aria-hidden="true">♥</span>
+        <h2>Gracias, Alli.</h2>
+        <p>Gracias por darme otra oportunidad. Te quiero, y prometo ganarme tu confianza cada día.</p>
+      </div>
+
+      <div class="sub" id="respuesta-no">
+        <h2>Está bien.</h2>
+        <p>Gracias por leerme y por tomarte el tiempo. No voy a insistir, y respeto tu decisión.</p>
+        <p>Sé que una disculpa no lo arregla todo. Igual quería decírtelo, porque te lo debía.</p>
+        <p>Te deseo lo mejor, de verdad, eres una mujer increíble, chaito linda.</p>
+        <div class="opciones">
+          <button class="btn" id="btn-volver">Volver a la pregunta</button>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- Disco giratorio original: idiota.mp3 en esta misma carpeta -->
+  <div class="vinilo-wrap">
+    <button class="vinilo" id="vinilo" aria-pressed="false" aria-label="Reproducir la canción">
+      <span class="disco" aria-hidden="true"></span>
+    </button>
+    <p class="vinilo-txt" id="vinilo-txt">Tocá el disco para escucharla</p>
+    <audio id="cancion" src="idiota.mp3" preload="none"></audio>
+  </div>
+
+  <!-- Disco extra: aparece al tocar Sí o No -->
+  <div class="vinilo-wrap vinilo-extra" id="vinilo-extra-wrap" hidden>
+  <p class="vinilo-titulo">Mi última canción dedicada</p>
+  <button class="vinilo" id="vinilo2" aria-pressed="false" aria-label="Reproducir mi última canción dedicada">
+    <span class="disco" aria-hidden="true"></span>
+  </button>
+  <p class="vinilo-txt" id="vinilo2-txt">Tocá el disco para escucharla</p>
+</div>
+
+  <!-- Canciones de respuesta: cancion-si.mp3 y cancion-no.mp3 en esta misma carpeta -->
+  <audio id="cancion-si" src="cancion-si.mp3" preload="auto"></audio>
+  <audio id="cancion-no" src="cancion-no.mp3" preload="auto"></audio>
+
+  <!-- Jardín de lirios: se llena desde script.js -->
+  <div class="jardin" id="jardin" aria-hidden="true"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
